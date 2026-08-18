@@ -274,6 +274,14 @@ p{margin:0 0 1em 0;}
   -webkit-text-fill-color: var(--cream-text);
   margin-bottom:.3em;
 }
+.wp-tag{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin:2px 0 14px 0;
+}
 .hero .tagline{
   font-family:var(--font-body);
   font-style:italic;
@@ -340,6 +348,17 @@ p{margin:0 0 1em 0;}
 .pos-card .n{ font-family:var(--font-mono); font-size:22px; color:var(--gold-light); }
 .pos-card .t{ font-family:var(--font-head); font-size:14px; margin-top:4px; }
 .pos-card .d{ font-size:14.5px; color:var(--muted-cream); margin-top:6px; }
+
+/* ============ WILD PITCH CARDS ============ */
+.wp-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
+.wp-grid .mod-card{ flex:1 1 200px; max-width:230px; }
+@media (max-width:520px){ .wp-grid .mod-card{ flex:1 1 100%; max-width:420px; } }
+.mod-card.wp-card{ border-left:3px solid var(--gold); background:rgba(122,22,32,.05); }
+.mod-card.wp-card h4{ color:var(--gold-light); }
+.mod-card.wp-card.tier-2{ border-left-color:var(--scarlet-bright); }
+.mod-card.wp-card.tier-2 h4{ color:#e0a1a8; }
+.mod-card.wp-card.tier-trag{ border-left-color:var(--scarlet-bright); background:rgba(122,22,32,.14); }
+.mod-card.wp-card.tier-trag h4{ color:#e8929c; }
 .subs-note{ margin-top:18px; padding:16px; border-left:2px solid var(--gold); background:rgba(201,161,59,.06); font-size:16.5px; }
 
 /* ============ CAPITAN LIST ============ */
@@ -752,6 +771,50 @@ footer .fsnitch{ width:20px;height:20px; color:var(--gold); }
 .switch input:checked + .slider::before{ transform:translateX(19px); background:var(--gold-light); }
 .switch input:focus-visible + .slider{ outline:2px solid var(--gold-light); outline-offset:2px; }
 
+.wp-banner{
+  display:none;
+  margin: 2px 0 16px 0;
+  border: 1px solid var(--scarlet-bright);
+  background: rgba(122,22,32,.16);
+  border-radius: 2px;
+  text-align:left;
+}
+.wp-banner.show{ display:block; animation: wpFade .5s ease; }
+@keyframes wpFade{ 0%{ opacity:0; transform:translateY(-4px); } 100%{ opacity:1; transform:none; } }
+.wp-banner summary{
+  list-style:none;
+  cursor:pointer;
+  padding: 12px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.wp-banner summary::-webkit-details-marker{ display:none; }
+.wp-banner .eb-head{ flex:1 1 auto; min-width:0; }
+.wp-banner .eb-title{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:#e0a1a8; display:flex; align-items:center; gap:6px; margin-bottom:6px;
+}
+.wp-banner .eb-name{
+  font-family:var(--font-head); font-size:16px; color:var(--gold-light); letter-spacing:.01em;
+}
+.wp-banner .eb-chevron{
+  flex-shrink:0;
+  width:24px; height:24px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:16px; font-weight:700;
+  color:var(--ink);
+  background: var(--gold-light);
+  border-radius:50%;
+  transition: transform .2s ease;
+}
+.wp-banner[open] .eb-chevron{ transform: rotate(180deg); }
+.wp-banner .eb-desc{
+  font-family:var(--font-body); font-size:14.5px; line-height:1.4; color:var(--muted-cream);
+  margin:0; padding: 0 14px 14px 14px;
+}
+.wp-banner.tier-trag{ background: rgba(122,22,32,.30); }
+
 
 /* ============ CREDIT BAR ============ */
 body{ padding-bottom: 44px; }
@@ -817,6 +880,7 @@ body{ padding-bottom: 44px; }
     <li><a href="#objetivo">Objetivo</a></li>
     <li><a href="#equipos">Equipos</a></li>
     <li><a href="#dados">Dados</a></li>
+    <li><a href="#wildpitch">🎴 Wild Pitch</a></li>
     <li><a href="#partido">Partido</a></li>
     <li><a href="#fixture">Fixture</a></li>
     <li><a href="#dado" id="diceNavLink">🎲 Dado</a></li>
@@ -847,9 +911,10 @@ body{ padding-bottom: 44px; }
     </div>
     <p class="eyebrow" style="justify-content:center;">Sistema Copa de Hogwarts · Rol por dados</p>
     <h1><small>Torneo de Quidditch</small>Hogwarts HETNE</h1>
-    <p class="tagline">Escobas en alto, dados sobre la mesa. Cinco rondas, tres turnos por equipo y una Snitch dorada deciden quién levanta la copa este año.</p>
+    <p class="wp-tag">🎴 Edición especial: Wild Pitch</p>
+    <p class="tagline">Escobas en alto, dados sobre la mesa. Bajo el Wild Pitch, cada tirada puede desatar una carta que cambia el rumbo del partido.</p>
     <div class="hero-ctas">
-      <a class="btn solid" href="#objetivo">Leer el reglamento</a>
+      <a class="btn solid" href="#wildpitch">Ver el mazo</a>
       <a class="btn" href="#fixture">Ver Fixture</a>
     </div>
   </div>
@@ -975,6 +1040,7 @@ body{ padding-bottom: 44px; }
         </svg>
         <p class="formula">1d20 contra 1d20</p>
         <p style="text-align:center; font-size:16px; color:var(--muted-ink); margin-top:14px;">El dado decide si una acción tiene éxito o no. El rol sirve para narrar cómo actúa tu personaje.</p>
+        <p style="text-align:center; font-size:15px; color:var(--muted-ink); margin-top:10px;">El evento <a href="#wildpitch" style="color:var(--scarlet); text-decoration:underline;">Wild Pitch</a> está siempre activo: ciertos números del d20 destapan una carta además de resolver la jugada.</p>
       </div>
       <div class="framed" style="height:calc(100% - 34px);">
         <div class="c2"></div>
@@ -986,6 +1052,43 @@ body{ padding-bottom: 44px; }
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ WILD PITCH ============ -->
+<section class="section on-ink" id="wildpitch">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="justify-content:center;">🎴 Evento especial</p>
+      <h2>Wild Pitch</h2>
+      <p class="lede">El campo siente el peligro. Esta temporada, cada lanzamiento puede terminar en tragedia.</p>
+    </div>
+    <div class="dropcap reveal" style="max-width:760px; margin:0 auto 32px auto;">
+      <p>Nunca hubo tantas camillas al borde de la cancha. Escobas que se sacuden de la nada, Bludgers que cambian de blanco a mitad de vuelo, jugadores que no vuelven a levantarse en lo que queda del partido. Los sanadores del estadio ya perdieron la cuenta de cuántas veces tuvieron que salir corriendo esta temporada — y el público, lejos de asustarse, llena las gradas cada fin de semana esperando ver la próxima. Para los equipos es una pesadilla. Para todos los demás, es el mejor show del año.</p>
+    </div>
+    <div class="mod-grid wp-grid reveal">
+      <div class="mod-card wp-card">
+        <h4>🧝 El elfo intercepta la Quaffle</h4>
+        <p>Acción ofensiva. Un elfo doméstico hace desaparecer la Quaffle de las manos del Cazador. El dado ofensivo vale 0 y la Quaffle cambia de posesión al equipo contrario.</p>
+      </div>
+      <div class="mod-card wp-card">
+        <h4>🌳 El Sauce Boxeador golpea al Buscador</h4>
+        <p>Cualquier acción en vuelo. Una rama golpea al Buscador en pleno vuelo. El dado vale 0 y ese equipo no podrá arriesgar la ubicación de la Snitch esa ronda.</p>
+      </div>
+      <div class="mod-card wp-card tier-2">
+        <h4>🎯 Bludger fuera de curso</h4>
+        <p>Acción defensiva. La Bludger golpea a un Cazador del equipo propio. El dado vale 0 y ese Cazador queda herido el resto del partido: -2 en todos sus dados siguientes.</p>
+      </div>
+      <div class="mod-card wp-card tier-2">
+        <h4>🪶 Colisión con un hipogrifo</h4>
+        <p>Cualquier acción en vuelo. Un hipogrifo del estadio choca contra un compañero. El dado vale 0 solo ese turno, y deberá tomar Poción Herbovitalizante al final del partido.</p>
+      </div>
+      <div class="mod-card wp-card tier-trag">
+        <h4>⚠️ Caída libre</h4>
+        <p>Cualquier acción en vuelo. El jugador cae 150 metros desde su escoba. El dado vale 0 y queda fuera del resto del partido. Deberá tomar Poción Crece-Huesos al terminar.</p>
+      </div>
+    </div>
+    <p style="text-align:center; max-width:640px; margin:28px auto 0 auto; font-size:15.5px; color:var(--muted-cream);">No hay forma de anticiparse. Cada vez que alguien tira el dado, el estadio entero contiene el aliento un segundo de más.</p>
   </div>
 </section>
 
@@ -1330,6 +1433,16 @@ body{ padding-bottom: 44px; }
       <div class="dice-result" id="diceResult">–</div>
     </div>
     <ul class="dice-history" id="diceHistory"></ul>
+    <details class="wp-banner" id="wpBanner">
+      <summary>
+        <div class="eb-head">
+          <div class="eb-title">🎴 Wild Pitch activado</div>
+          <div class="eb-name" id="wpCardName"></div>
+        </div>
+        <span class="eb-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <p class="eb-desc" id="wpCardDesc"></p>
+    </details>
     <div class="dice-houses" aria-hidden="true">
       <span style="background:#7a1620;"></span>
       <span style="background:#1c4a37;"></span>
@@ -1464,6 +1577,9 @@ document.querySelectorAll('.tcard').forEach(card => {
   const resultEl = document.getElementById('diceResult');
   const historyEl = document.getElementById('diceHistory');
   const trainingToggle = document.getElementById('trainingModeToggle');
+  const wpBanner = document.getElementById('wpBanner');
+  const wpCardName = document.getElementById('wpCardName');
+  const wpCardDesc = document.getElementById('wpCardDesc');
 
   const houses = [
     { name:'Gryffindor', fill:'#7a1620', stroke:'#e0a1a8' },
@@ -1472,6 +1588,45 @@ document.querySelectorAll('.tcard').forEach(card => {
     { name:'Hufflepuff', fill:'#c9a13b', stroke:'#f0d488' }
   ];
   const TRAINING_STYLE = { fill:'#d9d9d9', stroke:'#8a8a8a' };
+
+  // ---- Evento especial: Wild Pitch ----
+  // Mazo completo (5/20 = 25%): sortea entre las 5 cartas.
+  const WP_MAZO_COMPLETO = [2, 8, 11, 14, 18];
+  // Mazo menor (4/20 = 20%): sortea solo entre las 4 cartas que no son Caída libre.
+  const WP_MAZO_MENOR = [3, 7, 12, 19];
+  const WP_CARDS = [
+    { tier:'1', name:'🧝 El elfo intercepta la Quaffle', desc:'Acción ofensiva: el dado vale 0 y la Quaffle cambia de posesión al equipo contrario.' },
+    { tier:'1', name:'🌳 El Sauce Boxeador golpea al Buscador', desc:'Cualquier acción en vuelo: el dado vale 0 y el equipo no puede arriesgar la ubicación de la Snitch esta ronda.' },
+    { tier:'2', name:'🎯 Bludger fuera de curso', desc:'Acción defensiva: el dado vale 0 y un Cazador propio queda herido el resto del partido (-2 en sus dados siguientes).' },
+    { tier:'2', name:'🪶 Colisión con un hipogrifo', desc:'Cualquier acción en vuelo: el dado vale 0 solo este turno y el compañero golpeado toma Poción Herbovitalizante al final del partido.' },
+    { tier:'trag', name:'⚠️ Caída libre', desc:'Cualquier acción en vuelo: el dado vale 0 y el jugador queda fuera del resto del partido. Toma Poción Crece-Huesos al terminar.' }
+  ];
+
+  // Si el resultado cae en un número Wild Pitch, sortea una carta del mazo correspondiente.
+  // El Wild Pitch está siempre activo: no hay forma de desactivarlo.
+  function rollWildPitchCard(value){
+    let pool = null;
+    if(WP_MAZO_COMPLETO.includes(value)){
+      pool = WP_CARDS;
+    } else if(WP_MAZO_MENOR.includes(value)){
+      pool = WP_CARDS.filter(c => c.tier !== 'trag');
+    }
+    if(!pool){
+      hideWpBanner();
+      return;
+    }
+    const card = pool[Math.floor(Math.random() * pool.length)];
+    wpCardName.textContent = card.name;
+    wpCardDesc.textContent = card.desc;
+    wpBanner.classList.toggle('tier-trag', card.tier === 'trag');
+    wpBanner.removeAttribute('open');
+    wpBanner.classList.add('show');
+  }
+
+  function hideWpBanner(){
+    wpBanner.classList.remove('show', 'tier-trag');
+    wpBanner.removeAttribute('open');
+  }
 
   let rolling = false;
   let colorTimer = null;
@@ -1593,6 +1748,8 @@ document.querySelectorAll('.tcard').forEach(card => {
     trainingMode = localStorage.getItem(LS_TRAINING) === '1';
     trainingToggle.checked = trainingMode;
 
+    hideWpBanner();
+
     const history = getHistory();
     renderHistory(history);
     historyEl.classList.toggle('hidden', trainingMode);
@@ -1689,6 +1846,7 @@ document.querySelectorAll('.tcard').forEach(card => {
     rollBtn.disabled = true;
     resultEl.textContent = '···';
     resultEl.classList.remove('pop');
+    hideWpBanner();
     diceSvg.classList.remove('is-rolling');
     void diceSvg.offsetWidth; // restart animation
     diceSvg.classList.add('is-rolling');
@@ -1708,6 +1866,7 @@ document.querySelectorAll('.tcard').forEach(card => {
       const value = Math.floor(Math.random()*20) + 1;
       resultEl.textContent = value;
       resultEl.classList.add('pop');
+      rollWildPitchCard(value);
 
       const now = Date.now();
 
