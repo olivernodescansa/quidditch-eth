@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fecha 4 · Partidos — Copa de Hogwarts</title>
+<meta name="description" content="Crónicas, formaciones y métricas de los partidos de la Fecha 4 (Modo Wild Pitch) del Torneo de Quidditch Verano 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a0b0f;
+  --ink-soft:#14161f;
+  --ink-line:#2a2c38;
+  --cream-text:#f2e6c6;
+  --muted-cream:#c9bd9a;
+  --font-display:'Cinzel Decorative', serif;
+  --font-head:'Cinzel', serif;
+  --font-body:'Cormorant Garamond', serif;
+  --font-mono:'JetBrains Mono', monospace;
+
+  /* colores reales de cada casa, usados como acento por partido */
+  --hufflepuff-a:#e8b923;
+  --hufflepuff-b:#1c1c1c;
+  --slytherin-a:#2f6b4f;
+  --slytherin-b:#aeb9b4;
+  --gryffindor-a:#c0392b;
+  --gryffindor-b:#d4af37;
+  --ravenclaw-a:#3a5da8;
+  --ravenclaw-b:#946b2d;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--cream-text);
+  font-family:var(--font-body);
+  font-size:19px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+p{margin:0 0 1em 0;}
+img{max-width:100%; display:block;}
+.wrap{ max-width:880px; margin:0 auto; padding:0 24px; }
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:rgba(10,11,15,.9);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--ink-line);
+  padding:16px 0;
+}
+.topbar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.back-link{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted-cream); text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  transition:color .2s ease;
+}
+.back-link:hover{ color:var(--cream-text); }
+.topbar .brand{ font-family:var(--font-mono); font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted-cream); opacity:.7; }
+
+/* ---------- header ---------- */
+.page-head{ text-align:center; padding:64px 0 32px 0; }
+.eyebrow{
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--muted-cream); display:inline-flex; align-items:center; gap:.6em;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7;}
+.page-head h1{
+  font-family:var(--font-head); font-size:clamp(30px,4.6vw,50px); letter-spacing:.01em;
+  margin:.5em 0 .25em 0; color:var(--cream-text);
+}
+.page-head .lede{
+  font-style:italic; color:var(--muted-cream); max-width:560px; margin:0 auto; font-size:18px;
+}
+
+/* ---------- match switcher (tabs) ---------- */
+.match-tabs{
+  display:flex; justify-content:center; gap:2px; flex-wrap:wrap; margin:36px 0 0 0;
+  border:1px solid var(--ink-line); max-width:fit-content; margin-left:auto; margin-right:auto;
+}
+.match-tabs button{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted-cream); background:transparent; border:none; cursor:pointer;
+  padding:14px 22px; display:inline-flex; align-items:center; gap:9px;
+  transition:all .2s ease; border-bottom:2px solid transparent;
+}
+.match-tabs button .dot{ width:8px; height:8px; border-radius:50%; background:var(--dot-a); box-shadow:0 0 0 3px var(--dot-b) inset; flex:none;}
+.match-tabs button.active{ color:var(--cream-text); background:var(--ink-soft); border-bottom-color:var(--dot-a); }
+.match-tabs button:hover:not(.active){ color:var(--cream-text); }
+
+/* ---------- match section ---------- */
+.match{ display:none; padding:72px 0 40px 0; }
+.match.active{ display:block; }
+
+.match-head{ text-align:center; margin-bottom:36px; }
+.match-head .vs-line{
+  display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap;
+  font-family:var(--font-head); font-size:clamp(22px,3.4vw,32px); letter-spacing:.02em;
+}
+.house-chip{ width:11px; height:11px; border-radius:50%; background:var(--house-color,#a3323a); display:inline-block; box-shadow:0 0 10px var(--house-color,#a3323a); }
+.match-head .team{ display:inline-flex; align-items:center; gap:10px; }
+.match-head .vs-sep{ font-family:var(--font-mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted-cream); opacity:.7; }
+.match-meta{
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted-cream); margin-top:14px; opacity:.8;
+}
+.final-score{
+  display:flex; align-items:baseline; justify-content:center; gap:18px; margin-top:22px;
+  font-family:var(--font-display); letter-spacing:.02em;
+}
+.final-score .n{ font-size:clamp(38px,6vw,58px); color:var(--muted-cream); opacity:.55; }
+.final-score .n.winner{ color:var(--accent-a); opacity:1; text-shadow:0 0 22px color-mix(in srgb, var(--accent-a) 45%, transparent); }
+.final-score .dash{ font-family:var(--font-mono); font-size:20px; color:var(--muted-cream); opacity:.6; }
+.winner-tag{
+  text-align:center; font-family:var(--font-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--accent-a); margin-top:10px;
+}
+
+/* ---------- formations ---------- */
+.formations{
+  margin:44px 0 8px 0;
+}
+.formations-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.formation-card{ border:1px solid var(--ink-line); overflow:hidden; background:var(--ink-soft); }
+.formation-card img{ width:100%; height:auto; display:block; }
+.formation-cap{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted-cream); text-align:center; padding:10px 8px; border-top:1px solid var(--ink-line);
+}
+@media (max-width:600px){ .formations-grid{ grid-template-columns:1fr; } }
+
+/* ---------- cronica ---------- */
+.cronica{ position:relative; margin:44px 0; padding:8px 0 8px 28px; border-left:2px solid var(--accent-b); }
+.cronica .referee{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted-cream); opacity:.75; margin-bottom:18px;
+}
+.cronica p{ color:var(--cream-text); font-size:19px; }
+.cronica .beat{
+  display:block; margin:8px 0 22px 0; font-family:var(--font-mono); font-size:10.5px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--accent-a); opacity:.9;
+}
+.cronica .goal{ color:var(--accent-a); font-weight:600; }
+.cronica .snitch-line{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted-cream); opacity:.65; display:block; margin:6px 0 22px 0;
+}
+.cronica .final-note{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent-a); display:block; margin:10px 0 6px 0;
+}
+.chronicle-signoff{
+  margin-top:32px; padding-top:20px; border-top:1px dashed var(--ink-line);
+  font-style:italic; color:var(--muted-cream);
+}
+.chronicle-signoff .handle{
+  display:block; margin-top:10px; font-family:var(--font-mono); font-style:normal; font-size:11.5px;
+  letter-spacing:.1em; color:var(--accent-a); opacity:.9;
+}
+
+.subhead{
+  font-family:var(--font-head); font-size:15px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-a); margin:48px 0 18px 0; text-align:center;
+}
+.prog-table{ width:100%; border-collapse:collapse; margin-bottom:8px; }
+.prog-table th, .prog-table td{
+  font-family:var(--font-mono); font-size:12.5px; padding:12px 14px; text-align:center;
+  border-bottom:1px solid var(--ink-line);
+}
+.prog-table th{ letter-spacing:.1em; text-transform:uppercase; color:var(--muted-cream); font-weight:500; opacity:.8; }
+.prog-table td:first-child, .prog-table th:first-child{ text-align:left; }
+.prog-table tr.final-row td{ color:var(--accent-a); font-weight:700; }
+
+.metrics-grid{ display:grid; grid-template-columns:1fr 1fr; gap:0; margin:18px 0 8px 0; border:1px solid var(--ink-line); }
+.metrics-grid .m-row{ display:contents; }
+.metrics-grid .m-label{
+  grid-column:1/-1; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted-cream); opacity:.7; padding:12px 16px 4px 16px; background:var(--ink-soft);
+}
+.metrics-grid .m-val{ padding:10px 16px; font-family:var(--font-mono); font-size:15px; border-top:1px solid var(--ink-line); }
+.metrics-grid .m-val.left{ text-align:left; border-right:1px solid var(--ink-line); }
+.metrics-grid .m-val.right{ text-align:right; }
+.metrics-cols-head{ display:grid; grid-template-columns:1fr 1fr; }
+.metrics-cols-head span{ font-family:var(--font-head); font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:10px 16px; }
+.metrics-cols-head span.left{ text-align:left; color:var(--accent-a); }
+.metrics-cols-head span.right{ text-align:right; color:var(--accent-b-text, var(--muted-cream)); }
+
+.mvp-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin-top:18px; }
+.mvp-card{ border:1px solid var(--ink-line); padding:22px; position:relative; background:var(--ink-soft); }
+.mvp-card::before{ content:""; position:absolute; top:0; left:0; width:100%; height:3px; background:var(--house-color,#a3323a); }
+.mvp-card .mvp-role{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted-cream); opacity:.75; margin-bottom:6px;
+}
+.mvp-card h4{ font-family:var(--font-head); font-size:19px; margin:0 0 14px 0; letter-spacing:.02em; display:flex; align-items:center; gap:9px; }
+.mvp-stats{ list-style:none; margin:0; padding:0; font-family:var(--font-mono); font-size:12.5px; color:var(--muted-cream); }
+.mvp-stats li{ display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--ink-line); }
+.mvp-stats li:last-child{ border-bottom:none; }
+.mvp-stats li b{ color:var(--cream-text); font-weight:500; }
+.mvp-note{ margin-top:12px; font-family:var(--font-body); font-style:italic; font-size:14.5px; color:var(--muted-cream); }
+
+.page-footer{ text-align:center; padding:64px 0 90px 0; }
+.btn{
+  font-family:var(--font-mono); font-size:12.5px; letter-spacing:.18em; text-transform:uppercase;
+  text-decoration:none; padding:14px 28px; border:1px solid var(--muted-cream); color:var(--cream-text);
+  background:transparent; transition:all .25s ease; display:inline-block;
+}
+.btn:hover{ background:var(--cream-text); color:var(--ink); }
+
+/* ---------- per-match theme scoping ---------- */
+#match-hg{ --accent-a:var(--hufflepuff-a); --accent-b:var(--gryffindor-a); }
+#match-rs{ --accent-a:var(--ravenclaw-a); --accent-b:var(--slytherin-a); }
+
+@media (max-width:560px){
+  .metrics-grid, .metrics-cols-head{ font-size:13px; }
+  .final-score .n{ font-size:36px; }
+}
+</style>
+</head>
+<body>
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a class="back-link" href="index.html#fixture">← Volver al Fixture</a>
+      <span class="brand">Copa de Hogwarts · Torneo 2026</span>
+    </div>
+  </div>
+
+  <div class="page-head wrap">
+    <p class="eyebrow" style="justify-content:center;">Fecha 4 · 22 de agosto de 2026 · 🎴 Modo Wild Pitch</p>
+    <h1>Crónicas de los Partidos</h1>
+    <p class="lede">Formaciones, relato completo y métricas oficiales de los dos encuentros disputados en la cuarta fecha del torneo, jugada íntegramente bajo el evento especial Wild Pitch.</p>
+
+    <div class="match-tabs" role="tablist">
+      <button class="tab-btn active" data-target="match-hg" style="--dot-a:var(--hufflepuff-a); --dot-b:var(--gryffindor-a);">
+        <span class="dot"></span>Hufflepuff vs Gryffindor
+      </button>
+      <button class="tab-btn" data-target="match-rs" style="--dot-a:var(--ravenclaw-a); --dot-b:var(--slytherin-a);">
+        <span class="dot"></span>Ravenclaw vs Slytherin
+      </button>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ============ PARTIDO 1: HUFFLEPUFF vs GRYFFINDOR ============ -->
+    <section class="match active" id="match-hg">
+      <div class="match-head">
+        <div class="vs-line">
+          <span class="team"><i class="house-chip" style="--house-color:var(--hufflepuff-a);"></i>Hufflepuff</span>
+          <span class="vs-sep">vs.</span>
+          <span class="team"><i class="house-chip" style="--house-color:var(--gryffindor-a);"></i>Gryffindor</span>
+        </div>
+        <p class="match-meta">Fecha 4 · 22/08/2026 · Modo Wild Pitch · Árbitro y relator: Oliver Wood</p>
+        <div class="final-score">
+          <span class="n winner">170</span>
+          <span class="dash">—</span>
+          <span class="n">30</span>
+        </div>
+        <p class="winner-tag">🏆 Ganador: Hufflepuff</p>
+      </div>
+
+      <div class="formations">
+        <p class="subhead" style="margin-top:0;">Formaciones</p>
+        <div class="formations-grid">
+          <div class="formation-card">
+            <img src="hufflepuff-fecha4-formacion.png" alt="Formación de Hufflepuff — Fecha 4">
+            <div class="formation-cap">🦡 Hufflepuff · Capitana: R. Black</div>
+          </div>
+          <div class="formation-card">
+            <img src="gryffindor-fecha4-formacion.png" alt="Formación de Gryffindor — Fecha 4">
+            <div class="formation-cap">🦁 Gryffindor · Capitán: O. Wood</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cronica">
+        <p class="referee">La crónica del partido</p>
+
+        <p>Hufflepuff contra Gryffindor, tejones contra leones, y esta vez con el Wild Pitch activo desde el primer segundo. Doy la señal y la Quaffle sale disparada. Harrington, la capitana tejona, la aprieta contra el pecho y sale como una flecha hacia los aros rivales, amague a la izquierda, cambio de ángulo — Thomas Wood ya venía leyéndola desde la formación de Gryffindor, bate en alto, calculando el golpe. Pero el partido tiene otros planes: de la nada, sin Bludger ni bate de por medio, algo falla en el aire y Harrington pierde el control de la escoba en pleno vuelo. ¡Cae! Los sanadores entran corriendo al campo. La capitana de Hufflepuff queda descartada para lo que resta del encuentro, así, en el primerísimo turno.</p>
+        <span class="beat">Ronda 1 · Turno 1 — Ganado por Gryffindor (Caída libre: M. Harrington fuera del partido)</span>
+
+        <p>Longbottom sujeta la Quaffle contra el pecho y sale disparado por el centro, con Hazel cubriéndole el flanco. Theo se lanza a cortarle el paso, pero Liam esquiva. El golpeador tejón descarga la Bludger buscando desestabilizarlo, y llega tarde: Liam ya había inclinado el cuerpo, y aunque el pase inicial iba pensado para Edvarose, el contacto lo obliga a rematar él mismo. ¡La Quaffle entra limpia por el aro central! <span class="goal">¡Gol de Gryffindor!</span> Liam Longbottom se lleva los 10 puntos de la jugada.</p>
+        <span class="beat">Ronda 1 · Turno 2 — Ganado por Gryffindor · Ronda finalizada 2-0 · +10 puntos</span>
+        <span class="snitch-line">📊 Hufflepuff 0 – Gryffindor 10</span>
+
+        <p>Apenas se enciende el marcador, algo distinto se cuela en el aire: una antorcha de hierro se enciende sola del lado derecho de una fachada vieja, y alguien en las gradas empieza a contar escalones sin darse cuenta. Ambos buscadores giran hacia allá, pero la Snitch no se deja ver.</p>
+        <span class="snitch-line">Snitch no atrapada. Continúa el partido.</span>
+
+        <p>Evadne sale disparada apenas suena el silbido, la Quaffle bien pegada al pecho. Ve a Hazel sola y suelta el pase largo esquivando a un cazador tejón. Rose Black descarga el bate sobre la Bludger, pero apunta a cortar el vuelo rival, no la Quaffle que ya viajaba — el pase llega limpio.</p>
+        <span class="beat">Ronda 2 · Turno 1 — Ganado por Gryffindor</span>
+
+        <p>Hazel toma la Quaffle y sale zigzagueando entre cazadores tejones, buscando el ángulo hacia el aro central. Justo en ese instante, un hipogrifo del estadio se cruza en plena trayectoria de vuelo — Hazel lo esquiva por centímetros, pero el aleteo brusco desestabiliza todo alrededor, y quien paga el susto es R. Weasley, que necesitará Poción Herbovitalizante al final del partido. Con la concentración de Hazel rota, Capella S. se estira hacia el aro central y atrapa la Quaffle limpia entre los guantes. "¡No pasarás!"</p>
+        <span class="beat">Ronda 2 · Turno 2 — Ganado por Hufflepuff (Colisión con un hipogrifo: R. Weasley herido leve)</span>
+
+        <p>Valeria D. se inclina sobre la escoba, esquiva a una cazadora rival y avanza hacia los aros de Gryffindor. Oliver Wood grita indicaciones y vuela en un ocho perfecto cubriendo los tres aros. Justo cuando Valeria reduce la velocidad buscando el hueco, el Sauce Boxeador extiende una rama y golpea a Harry Gaunt, el buscador de Gryffindor, en pleno vuelo. Con la defensa distraída, Valeria encuentra el espacio libre y manda la Quaffle al fondo. <span class="goal">¡Gol de Hufflepuff!</span></p>
+        <span class="beat">Ronda 2 · Turno 3 — Ganado por Hufflepuff (Sauce Boxeador golpea a Harry Gaunt: Gryffindor no podrá arriesgar Snitch esta ronda) · Ronda finalizada 2-1 · +10 puntos</span>
+        <span class="snitch-line">📊 Hufflepuff 10 – Gryffindor 10</span>
+
+        <p>Entre el ruido de la ronda que termina, una construcción con forma de capilla se recorta contra la tarde: arco en punta, piedra vieja, una entrada tan oscura que ni con Lumos se vería el fondo. Solo Hufflepuff busca esta vez — Harry Gaunt sigue golpeado —, pero tampoco encuentra nada.</p>
+        <span class="snitch-line">Snitch no atrapada. Continúa el partido.</span>
+
+        <p>Beckham Agasso avanza con la Quaffle armando el ataque coordinado — pero el Sauce Boxeador lo golpea de lleno en pleno vuelo. El susto alcanza también a Diggory, el buscador de Hufflepuff, que queda bloqueado para la búsqueda de esta ronda. Del lado de Gryffindor, Garreth conecta un golpe técnico sobre la Bludger, pero entre el caos ninguno de los dos logra quedarse con el control real: el turno termina en tablas.</p>
+        <span class="beat">Ronda 3 · Turno 1 — Empatado (doble percance: Sauce Boxeador golpea a Agasso; Diggory bloqueado)</span>
+
+        <p>Rose Black se lanza y descarga el bate sobre la Bludger, mandándola hacia un rival de Gryffindor. Pero el Sauce Boxeador vuelve a intervenir: la golpea a ella en pleno vuelo, y el susto alcanza otra vez a Diggory — segunda vez en la ronda. Sin nadie tejón para sostener el ataque, Gryffindor recupera el control total.</p>
+        <span class="beat">Ronda 3 · Turno 2 — Ganado por Gryffindor (Sauce Boxeador golpea a Rose Black; Diggory bloqueado por segunda vez)</span>
+
+        <p>Evadne se eleva, esquiva a un rival y traza el pase hacia Hazel. Rose Black descarga un golpe firme rumbo a las jugadoras de Gryffindor — pero por tercera vez el Sauce Boxeador la golpea en pleno vuelo, y Diggory queda definitivamente descartado para la fase de Snitch de esta ronda. Sin Bludger que la frene, la Quaffle llega limpia a Hazel, que completa la jugada. <span class="goal">¡Gol de Gryffindor!</span> Evadne se anota los 10 puntos personales.</p>
+        <span class="beat">Ronda 3 · Turno 3 — Ganado por Gryffindor (Sauce Boxeador golpea a Rose Black por tercera vez; Diggory bloqueado) · Ronda finalizada 2-0 con 1 empate · +10 puntos</span>
+        <span class="snitch-line">📊 Hufflepuff 10 – Gryffindor 20</span>
+
+        <p>El lugar donde el castillo deja de ser castillo —no donde viven los que se quedan, sino donde entran los que llegan— parece llamar a los buscadores. Solo Gryffindor puede intentarlo esta vez, con Diggory todavía bloqueado, pero no encuentra nada.</p>
+        <span class="snitch-line">Snitch no atrapada. Continúa el partido.</span>
+
+        <p>Hazel atrapa el pase de Evadne, esquiva a un cazador tejón y le cede la Quaffle a Liam. Rose Black no lo deja pasar: descarga la Bludger hacia un rival y se mete físicamente entre Liam y otro cazador, cerrándole el paso. La cobertura es tan efectiva que Liam se queda sin ángulo ni compañeros libres, y la Quaffle termina en manos de Hufflepuff.</p>
+        <span class="beat">Ronda 4 · Turno 1 — Ganado por Hufflepuff</span>
+
+        <p>Valeria D. atrapa la Quaffle y encara hacia los aros, reduce la velocidad y tira directo al tercer aro. Oliver Wood espera plantado, pero el lanzamiento llega con demasiada precisión y pasa limpio. En medio de la jugada, una Bludger fuera de curso termina golpeando a G. Weasley del lado de Gryffindor, dejándolo herido de forma permanente: -2 en sus tiros restantes del partido. <span class="goal">¡Gol de Hufflepuff!</span> Valeria D. se anota los 10 puntos de la jugada.</p>
+        <span class="beat">Ronda 4 · Turno 2 — Ganado por Hufflepuff (Bludger fuera de curso: G. Weasley herido permanente -2) · Ronda finalizada 2-0 · +10 puntos</span>
+        <span class="snitch-line">📊 Hufflepuff 20 – Gryffindor 20</span>
+
+        <p>La imagen se cuela en la mente de ambos buscadores: gente reunida en secreto, un ejército silencioso antes de una batalla que ni el Ministerio pudo tapar. Los dos buscan, sin bloqueos esta ronda, pero ninguno encuentra la Snitch.</p>
+        <span class="snitch-line">Snitch no atrapada. Continúa el partido.</span>
+
+        <p>Val vuela feroz hacia la Quaffle suelta y la atrapa, encarando hacia el campo rival. Bell, suplente golpeadora de Gryffindor, hace un viraje cerrado en picada y se planta como muro entre la amenaza y los aros. En medio del vuelo, un hipogrifo golpea a B. Agasso del lado de Hufflepuff, rompiendo la coordinación del ataque — la cobertura de Bell termina de cerrar cualquier hueco y Gryffindor recupera el control.</p>
+        <span class="beat">Ronda 5 · Turno 1 — Ganado por Gryffindor (Colisión con un hipogrifo: B. Agasso deberá tomar Poción Herbovitalizante)</span>
+
+        <p>Liam agarra la Quaffle y acelera a fondo, subiendo para ganar altura y dejándose caer en picada hacia los aros. Theo descarga la Bludger con fuerza hacia Liam y se lanza a embestirlo — pero el Sauce Boxeador aparece de nuevo, golpeando a Harry Gaunt y sacándolo de la búsqueda de esta ronda. Con Theo desviado por la sacudida, Liam suelta el tiro, pero el guardián de Hufflepuff estira la mano a tiempo y desvía el tiro, quedándose con el rebote.</p>
+        <span class="beat">Ronda 5 · Turno 2 — Ganado por Hufflepuff (Sauce Boxeador golpea a Harry Gaunt: Gryffindor no podrá arriesgar Snitch esta ronda)</span>
+
+        <p>Valeria se inclina sobre la escoba, esquiva a una cazadora rival y encara hacia el aro central, calculando el momento perfecto para el lanzamiento final del partido. Oliver Wood se estira al límite intentando interceptar. Pero justo antes, un elfo doméstico aparece un instante junto a Valeria, mueve los dedos, y la Quaffle reaparece en brazos de una cazadora de Gryffindor. ¡El elfo intercepta la Quaffle! La posesión cambia de bando en el instante decisivo. <span class="goal">¡Gol de Gryffindor!</span></p>
+        <span class="beat">Ronda 5 · Turno 3 — Ganado por Gryffindor (El elfo intercepta la Quaffle) · Ronda finalizada 2-1 · +10 puntos · Fin de las 5 rondas de Quaffle</span>
+        <span class="snitch-line">📊 Hufflepuff 20 – Gryffindor 30</span>
+
+        <p>Con las cinco rondas de Quaffle cerradas, las pistas tejidas durante todo el partido se completan en una sola imagen: el patio de piedra, el puente cubierto, una pequeña entrada con techo en punta como capilla y una antorcha en la pared. Ahí, bajo ese arco oscuro, está quien vigila los terrenos. M. Diggory gira la escoba con fuerza hacia la Caseta de Vigilancia, desciende sobre los terrenos, mantiene la vista fija hasta que el destello dorado aparece bajo el arco. Se inclina, corrige el rumbo en el último segundo y se lanza, extendiendo el brazo... ¡Y LA ATRAPA! Pese a haber quedado golpeado por el Sauce Boxeador tres veces en el mismo partido, se guardó la mejor jugada para el final.</p>
+        <span class="final-note">Snitch atrapada por M. Diggory (Hufflepuff) · +150 puntos · Partido finalizado: ganador Hufflepuff por 170-30</span>
+
+        <div class="chronicle-signoff">
+          <p>Otro partido para el recuerdo, HETNE. Gryffindor dominó la Quaffle y hasta se puso 30-20 arriba, pero el Wild Pitch es así: caprichoso, injusto, hermoso. Mientras a Harry Gaunt lo perseguía el Sauce Boxeador ronda tras ronda, del otro lado un tal M. Diggory —golpeado tres veces él también, pero con la cabeza fría— esperaba su momento bajo la Caseta de Vigilancia. Y cuando llegó, no dudó ni medio segundo. 150 puntos, partido cerrado, Hufflepuff arriba en el marcador que más importa.</p>
+          <span class="handle">📸 Crónica final — @wood_no_descansa</span>
+        </div>
+      </div>
+
+      <p class="subhead">Marcador progresivo</p>
+      <table class="prog-table">
+        <thead><tr><th>Momento</th><th>Hufflepuff</th><th>Gryffindor</th></tr></thead>
+        <tbody>
+          <tr><td>Fin Ronda 1</td><td>0</td><td>10</td></tr>
+          <tr><td>Fin Ronda 2</td><td>10</td><td>10</td></tr>
+          <tr><td>Fin Ronda 3</td><td>10</td><td>20</td></tr>
+          <tr><td>Fin Ronda 4</td><td>20</td><td>20</td></tr>
+          <tr><td>Fin Ronda 5</td><td>20</td><td>30</td></tr>
+          <tr class="final-row"><td>Snitch atrapada (final)</td><td>170</td><td>30</td></tr>
+        </tbody>
+      </table>
+
+      <p class="subhead">Análisis del partido</p>
+      <div class="metrics-cols-head" style="--accent-b-text:var(--gryffindor-a);">
+        <span class="left">🦡 Hufflepuff</span>
+        <span class="right">Gryffindor 🦁</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="m-row"><div class="m-label">Posesión de Quaffle (turnos)</div><div class="m-val left">41,7% (5)</div><div class="m-val right">58,3% (7)</div></div>
+        <div class="m-row"><div class="m-label">Goles anotados</div><div class="m-val left">2 (20 pts)</div><div class="m-val right">3 (30 pts)</div></div>
+        <div class="m-row"><div class="m-label">Bludgers conectadas</div><div class="m-val left">4</div><div class="m-val right">1</div></div>
+        <div class="m-row"><div class="m-label">Cartas de percance recibidas</div><div class="m-val left">5</div><div class="m-val right">5</div></div>
+        <div class="m-row"><div class="m-label">Jugadores heridos/fuera</div><div class="m-val left">2</div><div class="m-val right">2</div></div>
+        <div class="m-row"><div class="m-label">Snitch atrapada</div><div class="m-val left">Sí</div><div class="m-val right">No</div></div>
+      </div>
+
+      <p class="subhead">MVP por equipo</p>
+      <div class="mvp-grid">
+        <div class="mvp-card" style="--house-color:var(--hufflepuff-a);">
+          <p class="mvp-role">Buscador · #24 · Hufflepuff 🦡</p>
+          <h4><i class="house-chip" style="--house-color:var(--hufflepuff-a); width:9px; height:9px;"></i>M. Diggory</h4>
+          <ul class="mvp-stats">
+            <li><span>Velocidad máxima</span><b>112 km/h</b></li>
+            <li><span>Km recorridos</span><b>14,6 km</b></li>
+            <li><span>Altitud máxima</span><b>48 m</b></li>
+            <li><span>Tiempo de vuelo</span><b>41 min</b></li>
+            <li><span>Puntos aportados</span><b>150</b></li>
+            <li><span>% sobre el total del equipo</span><b>88,2%</b></li>
+          </ul>
+          <p class="mvp-note">Snitch capturada en la Caseta de Vigilancia, tras quedar bloqueado por el Sauce Boxeador tres veces en el partido. MVP general del encuentro.</p>
+        </div>
+        <div class="mvp-card" style="--house-color:var(--gryffindor-a);">
+          <p class="mvp-role">Cazadora · #25 · Gryffindor 🦁</p>
+          <h4><i class="house-chip" style="--house-color:var(--gryffindor-a); width:9px; height:9px;"></i>Evadne</h4>
+          <ul class="mvp-stats">
+            <li><span>Velocidad máxima</span><b>96 km/h</b></li>
+            <li><span>Km recorridos</span><b>9,9 km</b></li>
+            <li><span>Altitud máxima</span><b>29 m</b></li>
+            <li><span>Tiempo de vuelo</span><b>41 min</b></li>
+            <li><span>Puntos aportados</span><b>10</b></li>
+            <li><span>% sobre el total del equipo</span><b>33,3%</b></li>
+          </ul>
+          <p class="mvp-note">Protagonista del gol decisivo de la Ronda 3 y de una jugada de asistencia clave en la Ronda 2.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARTIDO 2: RAVENCLAW vs SLYTHERIN ============ -->
+    <section class="match" id="match-rs">
+      <div class="match-head">
+        <div class="vs-line">
+          <span class="team"><i class="house-chip" style="--house-color:var(--ravenclaw-a);"></i>Ravenclaw</span>
+          <span class="vs-sep">vs.</span>
+          <span class="team"><i class="house-chip" style="--house-color:var(--slytherin-a);"></i>Slytherin</span>
+        </div>
+        <p class="match-meta">Fecha 4 · 22/08/2026 · Modo Wild Pitch · Árbitro y relator: Oliver Wood</p>
+        <div class="final-score">
+          <span class="n winner">150</span>
+          <span class="dash">—</span>
+          <span class="n">10</span>
+        </div>
+        <p class="winner-tag">🏆 Ganador: Ravenclaw</p>
+      </div>
+
+      <div class="formations">
+        <p class="subhead" style="margin-top:0;">Formaciones</p>
+        <div class="formations-grid">
+          <div class="formation-card">
+            <img src="ravenclaw-fecha4-formacion.png" alt="Formación de Ravenclaw — Fecha 4">
+            <div class="formation-cap">🦅 Ravenclaw · Capitán: L. Nott</div>
+          </div>
+          <div class="formation-card">
+            <img src="slytherin-fecha4-formacion.png" alt="Formación de Slytherin — Fecha 4">
+            <div class="formation-cap">🐍 Slytherin · Capitana: K. Odergaard</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cronica">
+        <p class="referee">La crónica del partido</p>
+
+        <p>La Quaffle sale disparada hacia arriba y ahí va Scoups, de Slytherin, tirándose como una flecha con las alas del uniforme pegadas al cuerpo. Gana el envión inicial sin que ningún cazador de Ravenclaw llegue a rozarla y gira brusco hacia los aros rivales. Logan Carter se lanza a taparle los ángulos, moviéndose de un lado a otro delante de su trayectoria. Pero Scoups ya venía con el amague cargado: finta un avance directo, atrae toda la atención de Logan, y en el último instante gira y suelta un pase largo hacia Zahir. Justo ahí pasa algo que nadie esperaba: Logan pierde el control de golpe, la escoba se sacude, pierde altura de forma abrupta ¡y cae! Los sanadores entran corriendo — Logan Carter queda descartado para lo que resta del encuentro. Arriba, ajeno al drama, Zahir recibe el pase limpio.</p>
+        <span class="beat">Ronda 1 · Turno 1 — Ganado por Slytherin (Caída libre: Logan Carter fuera del partido)</span>
+
+        <p>Zahir Black toma envión y se desmarca con clase de la marca de Ravenclaw. Avanza, visualiza el aro, no hay nadie que lo tape... ¡y lanza buscando el primer punto del partido! Pero justo en el instante del lanzamiento, un chasquido seco corta el aire: un elfo doméstico aparece de la nada, flota un segundo entre las cazadoras y el aro, mueve los dedos con esa sonrisa traviesa tan particular... ¡y la Quaffle simplemente desaparece de las manos de Zahir! Del otro lado, Layla Nott venía estirando el cuerpo al máximo buscando desviar el tiro — ni hace falta: la Quaffle reaparece prácticamente entre sus brazos. El elfo hizo el trabajo sucio por ella.</p>
+        <span class="beat">Ronda 1 · Turno 2 — Ganado por Ravenclaw (El elfo intercepta la Quaffle: le salió a Zahir Black)</span>
+
+        <p>Mallory Griffin toma la Quaffle en el aire y acelera directo a los aros rivales con toda la confianza del mundo. Rosier se mueve de aro en aro sin sacarle la vista de encima, esperando el momento justo. Justo cuando ella busca el ángulo para entrar, un hipogrifo se atraviesa de golpe en su trayectoria — el susto le corta el vuelo en seco. Rosier aprovecha el desorden, se lanza en el último instante y atrapa la Quaffle antes de que cruce el aro. El hipogrifo desbocado, en su recorrido errático, roza de lleno a Katie Gallagher, que volaba cerca cubriendo la jugada — la Ruleta de la Víctima cae sobre ella: deberá tomar Poción Herbovitalizante al final del partido. Con la Quaffle firme en manos de Slytherin, Rosier se queda con el control total de la jugada.</p>
+        <span class="beat">Ronda 1 · Turno 3 — Ganado por Slytherin (Colisión con un hipogrifo: Katie Gallagher afectada por Ruleta de la Víctima) · Ronda finalizada 2-1 · +10 puntos</span>
+        <span class="snitch-line">📊 Slytherin 10 – Ravenclaw 0</span>
+
+        <p>Apenas la Quaffle cruza el aro, un aroma se cuela entre el bullicio de la tribuna — algo cálido, especiado, que no debería estar ahí en medio del campo de juego. La escoba de Anna Gaunt trepa sola, como si ya supiera el camino, escaneando cada rincón del cielo. De pronto un brillo dorado corta el viento. Persigue, gira, se precipita, y reconoce el sitio: derecho hacia el borde del Bosque Prohibido, hacia una humilde cabaña de madera de donde sale humo torcido por la chimenea. Un perro ladra fuerte desde adentro. Anna extiende la mano, cierra los dedos alrededor de la pelotita dorada que aletea desesperada... ¡LA TIENE! ¡ANNA GAUNT ATRAPA LA SNITCH EN LA CABAÑA DE HAGRID! El estadio explota. Ravenclaw da vuelta el partido en el instante justo, con una atrapada que va a quedar en los libros de este torneo.</p>
+        <span class="final-note">Snitch atrapada por Anna Gaunt (Ravenclaw) · +150 puntos · Partido finalizado: ganador Ravenclaw por 150-10</span>
+
+        <div class="chronicle-signoff">
+          <p>¡QUÉ PARTIDO, HOGWARTS! Slytherin creyó tenerlo todo resuelto con un gol nacido del caos más puro del Wild Pitch —elfos traviesos, hipogrifos sueltos y hasta un golpeador camino a la enfermería—, pero el cielo tenía otros planes: Anna Gaunt subió, giró, se lanzó, y en un parpadeo trajo la Snitch desde la mismísima cabaña de Hagrid. 150 puntos que reescriben la historia en un segundo. Ravenclaw se lleva esta ronda del torneo con la atrapada más rápida que vi en lo que va del verano.</p>
+          <span class="handle">📸 Crónica final — @wood_no_descansa</span>
+        </div>
+      </div>
+
+      <p class="subhead">Marcador progresivo</p>
+      <table class="prog-table">
+        <thead><tr><th>Momento</th><th>Slytherin</th><th>Ravenclaw</th></tr></thead>
+        <tbody>
+          <tr><td>Tras Ronda 1 (gol)</td><td>10</td><td>0</td></tr>
+          <tr class="final-row"><td>Snitch atrapada (final)</td><td>10</td><td>150</td></tr>
+        </tbody>
+      </table>
+
+      <p class="subhead">Análisis del partido</p>
+      <div class="metrics-cols-head" style="--accent-b-text:var(--slytherin-a);">
+        <span class="left">🦅 Ravenclaw</span>
+        <span class="right">Slytherin 🐍</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="m-row"><div class="m-label">Posesión de Quaffle (turnos)</div><div class="m-val left">33% (1)</div><div class="m-val right">67% (2)</div></div>
+        <div class="m-row"><div class="m-label">Goles anotados</div><div class="m-val left">0</div><div class="m-val right">1 (10 pts)</div></div>
+        <div class="m-row"><div class="m-label">Cartas de percance recibidas</div><div class="m-val left">2</div><div class="m-val right">1</div></div>
+        <div class="m-row"><div class="m-label">Jugadores heridos/fuera</div><div class="m-val left">2</div><div class="m-val right">0</div></div>
+        <div class="m-row"><div class="m-label">Snitch atrapada</div><div class="m-val left">Sí</div><div class="m-val right">No</div></div>
+      </div>
+
+      <p class="subhead">MVP por equipo</p>
+      <div class="mvp-grid">
+        <div class="mvp-card" style="--house-color:var(--ravenclaw-a);">
+          <p class="mvp-role">Buscadora · #25 · Ravenclaw 🦅</p>
+          <h4><i class="house-chip" style="--house-color:var(--ravenclaw-a); width:9px; height:9px;"></i>Anna Gaunt</h4>
+          <ul class="mvp-stats">
+            <li><span>Velocidad máxima</span><b>118 km/h</b></li>
+            <li><span>Km recorridos</span><b>6,4 km</b></li>
+            <li><span>Altitud máxima</span><b>47 m</b></li>
+            <li><span>Tiempo de vuelo</span><b>6 min 10 s</b></li>
+            <li><span>Puntos aportados</span><b>150</b></li>
+            <li><span>% sobre el total del equipo</span><b>100%</b></li>
+          </ul>
+          <p class="mvp-note">Snitch capturada en la Cabaña de Hagrid. MVP general del partido más corto de la fecha.</p>
+        </div>
+        <div class="mvp-card" style="--house-color:var(--slytherin-a);">
+          <p class="mvp-role">Guardián · #06 · Slytherin 🐍</p>
+          <h4><i class="house-chip" style="--house-color:var(--slytherin-a); width:9px; height:9px;"></i>A. Rosier</h4>
+          <ul class="mvp-stats">
+            <li><span>Velocidad máxima</span><b>95 km/h</b></li>
+            <li><span>Km recorridos</span><b>2,1 km</b></li>
+            <li><span>Tiempo de vuelo</span><b>6 min 10 s</b></li>
+            <li><span>Puntos aportados</span><b>10</b></li>
+            <li><span>Precisión defensiva</span><b>100% (1/1)</b></li>
+            <li><span>% sobre el total del equipo</span><b>100%</b></li>
+          </ul>
+          <p class="mvp-note">Gol producto de su atajada decisiva en la Ronda 1, Turno 3.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="page-footer">
+    <a class="btn" href="index.html#fixture">← Volver al Fixture</a>
+  </div>
+
+  <script>
+    (function(){
+      var buttons = document.querySelectorAll('.tab-btn');
+      var matches = document.querySelectorAll('.match');
+      function showMatch(id){
+        matches.forEach(function(m){ m.classList.toggle('active', m.id === id); });
+        buttons.forEach(function(b){ b.classList.toggle('active', b.dataset.target === id); });
+      }
+      buttons.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          showMatch(btn.dataset.target);
+          history.replaceState(null, '', '#' + btn.dataset.target);
+        });
+      });
+      var hash = window.location.hash.replace('#', '');
+      if(hash === 'match-hg' || hash === 'match-rs'){ showMatch(hash); }
+    })();
+  </script>
+
+</body>
+</html>
